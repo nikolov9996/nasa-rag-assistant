@@ -44,6 +44,12 @@ trace in the agent's **Local** environment. Set `LANGSMITH_TRACING=false` to
 disable tracing. LangSmith requires the agent record to exist in an
 [agent-based workspace](https://docs.langchain.com/langsmith/create-an-agent).
 
+### Evaluation traces
+
+Run `uv run evaluate` with tracing enabled. In LangSmith, open
+`RAG Correctness Evaluation - <case_id>` to see retrieval, answer generation
+when it runs, and correctness grading together.
+
 ## Project files
 
 - `main.py`: FastAPI app and initial endpoints.
