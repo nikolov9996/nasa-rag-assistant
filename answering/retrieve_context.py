@@ -29,7 +29,7 @@ def retrieve_and_rerank(state: RetrievalState):
     query = state.get("search_query", state["question"])
     candidates = vector_search(query)
     reranked_documents = rerank(query, candidates) if candidates else []
-    return {"documents": reranked_documents}
+    return {"reranked_documents": reranked_documents}
 
 
 @traceable(enabled=True, name="Query rewrite")
@@ -48,9 +48,12 @@ def rewrite_original_question(state: RetrievalState) -> Command[str]:
 
 @traceable(enabled=True, name="Eval Chunks", run_type="tool")
 def judge_context(state: RetrievalState) -> Command[str]:
-    documents = state.get("documents", [])
-    if documents:
-        context = evaluate_context(question=state["question"], documents=documents)
+    reranked_documents = state.get("reranked_documents", [])
+
+    if reranked_documents:
+        context = evaluate_context(
+            question=state["question"], documents=reranked_documents
+        )
     else:
         context = ContextResult(sufficient=False, documents=[])
 
@@ -85,14 +88,19 @@ builder.add_edge("retrieve_and_rerank", "judge_context")
 retrieval_graph = builder.compile()
 
 
-def retrieve_context(question: str) -> ContextResult:
+def retrieve_context(question: str) -> RetrievalResult:
     initial_state: RetrievalState = {"question": question, "has_retried": False}
-
     result = retrieval_graph.invoke(initial_state)
+
     documents = result.get("documents", [])
     sufficient = result.get("sufficient", False)
+    reranked_documents = result.get("reranked_documents", [])
 
-    return ContextResult(sufficient=sufficient, documents=documents)
+    return RetrievalResult(
+        sufficient=sufficient,
+        documents=documents,
+        reranked_documents=reranked_documents,
+    )
 
 
 # @dev Builds Graph Image

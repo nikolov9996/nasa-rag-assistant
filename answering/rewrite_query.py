@@ -23,6 +23,9 @@ def rewrite_question(question: str) -> str:
                 Rewrite the question as a concise NASA document search query. 
                 Preserve its meaning and return only the search query.
                 Formulate improved question.
+                Fix typos if there are any.
+                Do not include any additional text or explanation.
+                Return only the rewritten question.
                 """
             ),
             HumanMessage(content=question),
