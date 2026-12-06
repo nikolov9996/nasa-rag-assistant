@@ -1,0 +1,42 @@
+[project]
+name = "nasa-assistant"
+version = "0.1.0"
+description = "FastAPI foundation for a NASA facts RAG assistant."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14,<5",
+    "fastapi[standard-no-fastapi-cloud-cli]==0.163.1",
+    "httpx>=0.28.1,<1",
+    "langchain-openai>=1.8.2",
+    "langchain-qdrant>=1.1.0",
+    "langchain-text-splitters>=1.1.3",
+    "langgraph>=1.2.24",
+    "langsmith>=0.15.0",
+    "python-dotenv>=1",
+]
+
+[project.scripts]
+crawl = "crawler.static_facts:main"
+ingest = "ingestion.ingest:ingest"
+evaluate = "evaluation.evaluate_correctness:run_grade_correctness"
+draw-retrieval-graph = "answering.retrieve_context:draw_retrieval_graph"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "answering",
+    "main.py",
+    "settings.py",
+    "crawler/static_facts.py",
+    "crawler/reviewed_sources.json",
+    "ingestion/ingest.py",
+    "evaluation/evaluate_correctness.py",
+    "evaluation/rag_questions.json",
+]
+
+[tool.fastapi]
+entrypoint = "main:app"

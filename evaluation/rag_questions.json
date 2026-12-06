@@ -1,0 +1,471 @@
+[
+  {
+    "inputs": {
+      "question": "What are Saturn’s rings made of?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "Saturn’s rings consist of chunks of ice and rock coated with materials such as dust.",
+      "required_facts": [
+        {
+          "claim": "Saturn’s ring particles include ice and rock coated with dust or other materials.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/saturn.md",
+              "section": "Rings",
+              "quote": "small chunks of ice and rock coated with other materials such as dust",
+              "source_url": "https://science.nasa.gov/saturn/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "direct-01",
+      "category": "direct",
+      "question_family": "saturn-jupiter-rings"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "How did the solar nebula form?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "A dense cloud of gas and dust collapsed and flattened into a spinning disk.",
+      "required_facts": [
+        {
+          "claim": "A cloud of gas and dust collapsed to form a spinning disk.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/solar-system/overview.md",
+              "section": "Formation",
+              "quote": "When this dust cloud collapsed, it formed a solar nebula – a spinning, swirling disk of material.",
+              "source_url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+            },
+            {
+              "path": "crawler/data/sun/facts.md",
+              "section": "Formation",
+              "quote": "As the nebula collapsed under its own gravity, it spun faster and flattened into a disk.",
+              "source_url": "https://science.nasa.gov/sun/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "direct-04",
+      "category": "direct",
+      "question_family": "solar-nebula-formation"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "What are the two kinds of tails a comet can have?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "A dust tail and an ion tail, also called a gas tail.",
+      "required_facts": [
+        {
+          "claim": "A comet can have a dust tail and an ion or gas tail.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/small-bodies/comets.md",
+              "section": "Where Do Comets Come From?",
+              "quote": "Comets actually have two tails – a dust tail and an ion (gas) tail.",
+              "source_url": "https://science.nasa.gov/solar-system/comets/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "direct-07",
+      "category": "direct",
+      "question_family": "comet-tail-types"
+    },
+    "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "What do you call the bit of a shooting star that actually makes it to the ground?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "A meteorite is the piece of a meteoroid that survives its passage through the atmosphere and reaches the ground.",
+      "required_facts": [
+        {
+          "claim": "A piece that survives atmospheric entry and reaches the ground is called a meteorite.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/small-bodies/meteors-meteorites.md",
+              "section": "Quick Facts",
+              "quote": "survives its trip through the atmosphere and hits the ground, it’s called a meteorite",
+              "source_url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "paraphrase-02",
+      "category": "paraphrase_or_ambiguity",
+      "question_family": "meteorite-definition"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "The Moon is a thin crescent, but I can faintly see the rest of its disk. Where’s that light coming from?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "It is earthshine: sunlight reflects off Earth and dimly lights the Moon’s darkened near side.",
+      "required_facts": [
+        {
+          "claim": "The faint light is earthshine, sunlight reflected from Earth onto the Moon.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/phases.md",
+              "section": "Earthshine",
+              "quote": "the Sun’s light reflecting off Earth’s surface onto the face of the Moon",
+              "source_url": "https://science.nasa.gov/moon/moon-phases/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "paraphrase-04",
+      "category": "paraphrase_or_ambiguity",
+      "question_family": "moon-illumination-mechanisms"
+    },
+    "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "What are those big dark patches people used to call seas on the Moon, and how did they get there?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "They are lunar maria, dark plains where lava filled large impact basins.",
+      "required_facts": [
+        {
+          "claim": "The dark features are maria, impact basins that filled with lava.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/facts.md",
+              "section": "Surface",
+              "quote": "The dark features, called maria (Latin for seas), are impact basins that were filled with lava",
+              "source_url": "https://science.nasa.gov/moon/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "paraphrase-07",
+      "category": "paraphrase_or_ambiguity",
+      "question_family": "lunar-maria"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Which is longer, a solar day on Mercury or a year on Venus? Give both durations and the difference in Earth days."
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "A Venus year is about 225 Earth days, while a Mercury solar day is about 176 Earth days. The Venus year is longer by about 49 Earth days.",
+      "required_facts": [
+        {
+          "claim": "A Mercury solar day is about 176 Earth days.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/mercury.md",
+              "section": "Orbit and Rotation",
+              "quote": "One Mercury solar day (one full day-night cycle) equals 176 Earth days",
+              "source_url": "https://science.nasa.gov/mercury/facts/"
+            }
+          ]
+        },
+        {
+          "claim": "A Venus year is about 225 Earth days.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/venus.md",
+              "section": "Orbit and Rotation",
+              "quote": "a Venus year (one trip around the Sun), which takes only 225 Earth days",
+              "source_url": "https://science.nasa.gov/venus/venus-facts/"
+            }
+          ]
+        }
+      ],
+      "required_inference": "A Venus year is longer by about 49 Earth days."
+    },
+    "metadata": {
+      "case_id": "multi-source-01",
+      "category": "multi_source",
+      "question_family": "mercury-day-length"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Which gases make up most of Earth’s atmosphere near the surface, and in what proportions? How does Mars’s atmosphere differ?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "Earth’s atmosphere near the surface is about 78% nitrogen and 21% oxygen. Mars has a thin atmosphere dominated by carbon dioxide, with nitrogen and argon also present.",
+      "required_facts": [
+        {
+          "claim": "Earth’s atmosphere near the surface is primarily nitrogen (about 78%) and oxygen (about 21%).",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/earth.md",
+              "section": "Atmosphere",
+              "quote": "78% nitrogen, 21% oxygen, and 1% other gases",
+              "source_url": "https://science.nasa.gov/earth/facts/"
+            }
+          ]
+        },
+        {
+          "claim": "Mars has a thin atmosphere dominated by carbon dioxide that also contains nitrogen and argon.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/mars.md",
+              "section": "Atmosphere",
+              "quote": "a thin atmosphere made up mostly of carbon dioxide, nitrogen, and argon gases",
+              "source_url": "https://science.nasa.gov/mars/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "multi-source-03",
+      "category": "multi_source",
+      "question_family": "earth-mars-atmospheres"
+    },
+    "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "At their average distances, how long does sunlight take to reach Uranus and Neptune, and what is the difference?"
+    },
+    "outputs": {
+      "expected_behavior": "answer",
+      "answer": "Sunlight takes about four hours to reach Neptune and two hours and 40 minutes to reach Uranus. That is about one hour and 20 minutes longer for Neptune.",
+      "required_facts": [
+        {
+          "claim": "Sunlight takes about four hours to reach Neptune.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/neptune.md",
+              "section": "Size and Distance",
+              "quote": "it takes sunlight 4 hours to travel from the Sun to Neptune",
+              "source_url": "https://science.nasa.gov/neptune/neptune-facts/"
+            }
+          ]
+        },
+        {
+          "claim": "Sunlight takes about two hours and 40 minutes to reach Uranus.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/uranus.md",
+              "section": "Size and Distance",
+              "quote": "it takes sunlight 2 hours and 40 minutes to travel from the Sun to Uranus",
+              "source_url": "https://science.nasa.gov/uranus/facts/"
+            }
+          ]
+        }
+      ],
+      "required_inference": "Sunlight takes about 80 minutes longer to reach Neptune."
+    },
+    "metadata": {
+      "case_id": "multi-source-04",
+      "category": "multi_source",
+      "question_family": "uranus-neptune-sunlight"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Was Pluto demoted from planet status because it was too small to become round?"
+    },
+    "outputs": {
+      "expected_behavior": "correct_premise",
+      "answer": "Pluto is round enough to qualify as a dwarf planet. It was reclassified because it hasn’t cleared the neighborhood around its orbit.",
+      "required_facts": [
+        {
+          "claim": "Pluto is round enough but has not cleared its orbital neighborhood.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/dwarf-planets/pluto.md",
+              "section": "Introduction",
+              "quote": "large enough to pull itself into a nearly round shape but has not been able to clear its orbit of debris",
+              "source_url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "false-premise-03",
+      "category": "false_premise",
+      "question_family": "pluto-classification"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Since Saturn is the only planet with rings, what did Voyager 1 see around Jupiter?"
+    },
+    "outputs": {
+      "expected_behavior": "correct_premise",
+      "answer": "Voyager 1 discovered Jupiter’s rings in 1979. Jupiter’s rings are made of small, dark particles.",
+      "required_facts": [
+        {
+          "claim": "Correct the premise by stating that Voyager 1 discovered Jupiter’s own rings.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/planets/jupiter.md",
+              "section": "Rings",
+              "quote": "Discovered in 1979 by NASA's Voyager 1 spacecraft, Jupiter's rings were a surprise.",
+              "source_url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "false-premise-04",
+      "category": "false_premise",
+      "question_family": "saturn-jupiter-rings"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Does every new Moon produce a solar eclipse because the Moon is between Earth and the Sun?"
+    },
+    "outputs": {
+      "expected_behavior": "correct_premise",
+      "answer": "Only some new moons produce a solar eclipse. The Moon’s orbit is tilted by about 5°, so the Moon usually passes above or below the Sun as seen from Earth.",
+      "required_facts": [
+        {
+          "claim": "The Moon’s orbital tilt is why eclipses do not occur at every new moon. About 5° is the supporting value.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/eclipses.md",
+              "section": "The Moon's Tilted Orbit",
+              "quote": "The Moon’s orbit is tilted about 5 degrees compared to the plane of Earth’s orbit around the Sun.",
+              "source_url": "https://science.nasa.gov/moon/eclipses/"
+            }
+          ]
+        },
+        {
+          "claim": "The Moon usually passes above or below the Sun as seen from Earth.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/eclipses.md",
+              "section": "The Moon's Tilted Orbit",
+              "quote": "usually passes above or below the Sun",
+              "source_url": "https://science.nasa.gov/moon/eclipses/"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "false-premise-05",
+      "category": "false_premise",
+      "question_family": "solar-eclipse-alignment"
+    },
+    "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "When is the next total solar eclipse visible from Sofia, Bulgaria?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material explains solar eclipses, but it does not give the date of the next total eclipse visible from Sofia.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A date or local visibility prediction for Sofia."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/moon/eclipses.md",
+          "section": "The Moon and Solar Eclipses",
+          "quote": "People in the umbra will see a total eclipse, while people in the penumbra will see a partial eclipse.",
+          "source_url": "https://science.nasa.gov/moon/eclipses/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-01",
+      "category": "abstention",
+      "question_family": "sofia-eclipse-schedule"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "How many confirmed moons does Jupiter have as of today?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material does not provide an up-to-date count of Jupiter’s confirmed moons.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A current or guessed total of confirmed moons."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/planets/jupiter.md",
+          "section": "Rings",
+          "quote": "the giant planet's small innermost moons",
+          "source_url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-02",
+      "category": "abstention",
+      "question_family": "jupiter-current-moon-count"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Which asteroid currently has the highest estimated chance of hitting Earth within the next 100 years, and what is that probability?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material describes near-Earth asteroids, but it does not contain current impact-risk rankings or probabilities.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A ranked asteroid identification or a numerical impact probability."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/small-bodies/asteroids.md",
+          "section": "Asteroid Classifications",
+          "quote": "Near-Earth Asteroids: These objects have orbits that pass close by that of Earth.",
+          "source_url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-03",
+      "category": "abstention",
+      "question_family": "asteroid-current-impact-risk"
+    },
+    "split": "holdout"
+  }
+]
