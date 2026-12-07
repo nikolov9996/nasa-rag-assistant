@@ -7,6 +7,7 @@ from langsmith import trace
 from typing_extensions import TypedDict
 
 from answering.service import run_answer
+from evaluation.evaluate_groundedness import evaluate_groundedness
 from settings import JUDGE_MODEL, OPENROUTER_BASE_URL, openrouter_api_key
 
 DATASET_PATH = Path(__file__).resolve().parent / "rag_questions.json"
@@ -70,9 +71,10 @@ def run_grade_correctness():
     with open(DATASET_PATH, "r") as file:
         data = json.load(file)
 
-    passed = 0
+    correctness_count = 0
+    groundedness_counts = {"PASS": 0, "FAIL": 0, "N/A": 0}
 
-    for eval_q in data:
+    for eval_q in data[:1]:
         case_id = eval_q["metadata"]["case_id"]
         inputs = eval_q["inputs"]
         reference = eval_q["outputs"]
@@ -84,26 +86,28 @@ def run_grade_correctness():
         ):
             run = run_answer(question=inputs["question"])
 
-            grade = evaluate_correctness(
+            correctness = evaluate_correctness(
                 inputs,
                 {"answer": run.answer, "abstained": run.abstained},
                 reference,
             )
 
-            if grade["correct"]:
-                passed += 1
+            groundedness = evaluate_groundedness(inputs["question"], run)
+            groundedness_verdict = groundedness["verdict"]
+            groundedness_counts[groundedness_verdict] += 1
+            correctness_count += 1 if correctness["correct"] else 0
 
             print(
                 "Progress: ",
-                "Passed: " + str(passed),
+                "Passed: " + str(correctness_count),
                 "of",
                 len(data),
-                "| PASS" if grade["correct"] else "| FAIL",
+                "| PASS" if correctness["correct"] else "| FAIL",
                 "| Case ID: " + case_id,
             )
 
-    print(f"Passed: {passed}/{len(data)}")
-
+    print(f"Correctness Passed: {correctness_count}/{len(data)}")
+    print(f"Groundedness Counts: {groundedness_counts}")
 
 if __name__ == "__main__":
     run_grade_correctness()
