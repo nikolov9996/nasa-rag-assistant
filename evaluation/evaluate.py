@@ -43,10 +43,16 @@ def run_grade_correctness():
             groundedness = evaluate_groundedness(inputs["question"], run)
 
             correctness_verdict = "PASS" if correctness["correct"] else "FAIL"
+            groundedness_verdict = groundedness["verdict"]
             counts["Correctness"][correctness_verdict] += 1
-            counts["Groundedness"][groundedness["verdict"]] += 1
+            counts["Groundedness"][groundedness_verdict] += 1
 
-            if correctness_verdict == "FAIL" or groundedness["verdict"] == "FAIL":
+            print(
+                f"{case_id} | Correctness: {correctness_verdict} "
+                f"| Groundedness: {groundedness_verdict}"
+            )
+
+            if correctness_verdict == "FAIL" or groundedness_verdict == "FAIL":
                 failed_cases.append(
                     {
                         "case_id": case_id,

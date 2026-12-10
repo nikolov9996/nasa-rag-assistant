@@ -45,7 +45,7 @@ def evaluate_groundedness(
     ]
 
     payload = {
-        question: question,
+        "question": question,
         "answer": run.answer,
         "passages": passages,
     }

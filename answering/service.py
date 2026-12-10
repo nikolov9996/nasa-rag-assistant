@@ -17,16 +17,10 @@ class AnswerRun:
 def run_answer(question: str) -> AnswerRun:
     context = retrieve_context(question=question)
 
-    if context.sufficient is not True:
-        return AnswerRun(
-            answer="Seems like I dont have answer for this.",
-            abstained=True,
-            reranked_documents=context.reranked_documents,
-            generation_documents=[],
-        )
-
     generation_documents = context.documents
+
     answer_text = generate_answer(
+        sufficient_context=context.sufficient,
         question=question,
         documents=generation_documents,
     )

@@ -34,7 +34,9 @@ only-include = [
     "crawler/static_facts.py",
     "crawler/reviewed_sources.json",
     "ingestion/ingest.py",
+    "evaluation/evaluate.py",
     "evaluation/evaluate_correctness.py",
+    "evaluation/evaluate_groundedness.py",
     "evaluation/rag_questions.json",
 ]
 
