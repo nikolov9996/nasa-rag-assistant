@@ -63,7 +63,10 @@ def judge_context(state: RetrievalState) -> Command[str]:
         else "rewrite_original_question"
     )
     return Command(
-        update={"sufficient": context.sufficient, "documents": context.documents},
+        update={
+            "sufficient": context.sufficient,
+            "documents": context.documents,
+        },
         goto=destination,
     )
 

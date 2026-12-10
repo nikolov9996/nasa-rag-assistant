@@ -2,9 +2,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from langchain_core.documents import Document
 from langsmith import trace
 
-from answering.service import run_answer
+from answering.service import AnswerRun, run_answer
 from evaluation.evaluate_correctness import evaluate_correctness
 from evaluation.evaluate_groundedness import evaluate_groundedness
 
@@ -12,14 +13,50 @@ DATASET_PATH = Path(__file__).resolve().parent / "rag_questions.json"
 FAILED_CASES_PATH = Path(__file__).resolve().parent / "failed_cases.json"
 
 
+def normalize_whitespace(text: str) -> str:
+    return " ".join(text.split())
+
+
+def has_labeled_evidence(fact: dict, documents: list[Document]) -> bool:
+    return any(
+        document.metadata.get("source_url") == evidence["source_url"]
+        and normalize_whitespace(evidence["quote"])
+        in normalize_whitespace(document.page_content)
+        for evidence in fact["evidence_any_of"]
+        for document in documents
+    )
+
+
+def assess_retrieval(
+    run: AnswerRun, required_facts: list[dict]
+) -> tuple[dict[str, int], list[str]]:
+    missing_claims = [
+        fact["claim"]
+        for fact in required_facts
+        if not has_labeled_evidence(fact, run.reranked_documents)
+    ]
+    counts = {
+        "covered": len(required_facts) - len(missing_claims),
+        "required": len(required_facts),
+    }
+    return counts, missing_claims
+
+
+def format_retrieval_scores(counts: dict[str, int]) -> str:
+    if counts["required"] == 0:
+        return "Fact coverage: N/A"
+    return f"Fact coverage: {counts['covered']}/{counts['required']}"
+
+
 def run_grade_correctness():
     with open(DATASET_PATH, "r") as file:
         data = json.load(file)
+
     counts: dict[str, Counter[str]] = {
         "Correctness": Counter(),
         "Groundedness": Counter(),
     }
-
+    retrieval_totals: Counter[str] = Counter()
     failed_cases = []
 
     for eval_q in data:
@@ -39,7 +76,6 @@ def run_grade_correctness():
                 {"answer": run.answer, "abstained": run.abstained},
                 reference,
             )
-
             groundedness = evaluate_groundedness(inputs["question"], run)
 
             correctness_verdict = "PASS" if correctness["correct"] else "FAIL"
@@ -47,10 +83,18 @@ def run_grade_correctness():
             counts["Correctness"][correctness_verdict] += 1
             counts["Groundedness"][groundedness_verdict] += 1
 
+            retrieval_counts, missing_claims = assess_retrieval(
+                run, reference["required_facts"]
+            )
+            retrieval_totals.update(retrieval_counts)
+
             print(
                 f"{case_id} | Correctness: {correctness_verdict} "
-                f"| Groundedness: {groundedness_verdict}"
+                f"| Groundedness: {groundedness_verdict} "
+                f"| {format_retrieval_scores(retrieval_counts)}"
             )
+            for claim in missing_claims:
+                print(f"  Missing labeled evidence: {claim}")
 
             if correctness_verdict == "FAIL" or groundedness_verdict == "FAIL":
                 failed_cases.append(
@@ -64,12 +108,21 @@ def run_grade_correctness():
     with open(FAILED_CASES_PATH, "w") as file:
         json.dump(failed_cases, file, indent=2)
 
+    groundedness_counts = counts["Groundedness"]
+    groundedness_total = groundedness_counts["PASS"] + groundedness_counts["FAIL"]
     print(
-        f"Groundedness Passed: {counts['Groundedness']['PASS']}/{counts['Groundedness']['PASS'] + counts['Groundedness']['FAIL']} ({counts['Groundedness']['N/A']} N/A)"
+        f"Groundedness Passed: {groundedness_counts['PASS']}/{groundedness_total} "
+        f"({groundedness_counts['N/A']} N/A)"
     )
+
+    correctness_counts = counts["Correctness"]
+    correctness_total = correctness_counts["PASS"] + correctness_counts["FAIL"]
     print(
-        f"Correctness Passed: {counts['Correctness']['PASS']}/{counts['Correctness']['PASS'] + counts['Correctness']['FAIL']} ({counts['Correctness']['N/A']} N/A)"
+        f"Correctness Passed: {correctness_counts['PASS']}/{correctness_total} "
+        f"({correctness_counts['N/A']} N/A)"
     )
+
+    print(f"Totals | {format_retrieval_scores(retrieval_totals)}")
 
 
 if __name__ == "__main__":
