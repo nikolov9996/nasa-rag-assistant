@@ -5,14 +5,25 @@ from langchain_openai import ChatOpenAI
 import settings
 
 
-def generate_answer(question: str, documents: list[Document]) -> str:
+def generate_answer(
+    sufficient_context: bool, question: str, documents: list[Document]
+) -> str:
 
-    system_message = SystemMessage(
+    system_message_sufficient = SystemMessage(
         content="""
         You are space knowledge assistant for NASA.
         Answer the user <question> with only context that is provided.
         Citations must include only the links that are related to the answer.
         Build the answer only from the provided <context>
+        """
+    )
+
+    system_message_insufficient = SystemMessage(
+        content="""
+        You are a helpful assistant.
+        Explain that you don't have enough information to answer the user's question.
+        Suggest similar questions that might help the user find the answer.
+        Do not provide an answer to the question, only suggest similar questions.
         """
     )
 
@@ -35,6 +46,9 @@ def generate_answer(question: str, documents: list[Document]) -> str:
         name="Answer Generation",
     )
 
-    response = model.invoke([system_message, human_message])
+    if sufficient_context:
+        response = model.invoke([system_message_sufficient, human_message])
+    else:
+        response = model.invoke([system_message_insufficient, human_message])
 
     return response.text.strip()

@@ -19,7 +19,7 @@ dependencies = [
 [project.scripts]
 crawl = "crawler.static_facts:main"
 ingest = "ingestion.ingest:ingest"
-evaluate = "evaluation.evaluate_correctness:run_grade_correctness"
+evaluate = "evaluation.evaluate:run_grade_correctness"
 draw-retrieval-graph = "answering.retrieve_context:draw_retrieval_graph"
 
 [build-system]
@@ -34,7 +34,9 @@ only-include = [
     "crawler/static_facts.py",
     "crawler/reviewed_sources.json",
     "ingestion/ingest.py",
+    "evaluation/evaluate.py",
     "evaluation/evaluate_correctness.py",
+    "evaluation/evaluate_groundedness.py",
     "evaluation/rag_questions.json",
 ]
 

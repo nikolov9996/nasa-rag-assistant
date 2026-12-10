@@ -3,10 +3,8 @@ from pathlib import Path
 from typing import Annotated
 
 from langchain_openai import ChatOpenAI
-from langsmith import trace
 from typing_extensions import TypedDict
 
-from answering.service import run_answer
 from settings import JUDGE_MODEL, OPENROUTER_BASE_URL, openrouter_api_key
 
 DATASET_PATH = Path(__file__).resolve().parent / "rag_questions.json"
@@ -64,46 +62,3 @@ def evaluate_correctness(inputs: dict, outputs: dict, reference_outputs: dict):
         ]
     )
     return grade
-
-
-def run_grade_correctness():
-    with open(DATASET_PATH, "r") as file:
-        data = json.load(file)
-
-    passed = 0
-
-    for eval_q in data:
-        case_id = eval_q["metadata"]["case_id"]
-        inputs = eval_q["inputs"]
-        reference = eval_q["outputs"]
-
-        with trace(
-            f"RAG Correctness Evaluation - {case_id}",
-            inputs={"question": inputs["question"]},
-            metadata={"case_id": case_id},
-        ):
-            run = run_answer(question=inputs["question"])
-
-            grade = evaluate_correctness(
-                inputs,
-                {"answer": run.answer, "abstained": run.abstained},
-                reference,
-            )
-
-            if grade["correct"]:
-                passed += 1
-
-            print(
-                "Progress: ",
-                "Passed: " + str(passed),
-                "of",
-                len(data),
-                "| PASS" if grade["correct"] else "| FAIL",
-                "| Case ID: " + case_id,
-            )
-
-    print(f"Passed: {passed}/{len(data)}")
-
-
-if __name__ == "__main__":
-    run_grade_correctness()
