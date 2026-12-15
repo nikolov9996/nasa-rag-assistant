@@ -219,7 +219,7 @@
     },
     "outputs": {
       "expected_behavior": "answer",
-      "answer": "Earth’s atmosphere near the surface is about 78% nitrogen and 21% oxygen. Mars has a thin atmosphere dominated by carbon dioxide, with nitrogen and argon also present.",
+      "answer": "Earth’s atmosphere near the surface is about 78% nitrogen and 21% oxygen. Mars has a thin atmosphere made up mostly of carbon dioxide, nitrogen, and argon.",
       "required_facts": [
         {
           "claim": "Earth’s atmosphere near the surface is primarily nitrogen (about 78%) and oxygen (about 21%).",
@@ -233,7 +233,7 @@
           ]
         },
         {
-          "claim": "Mars has a thin atmosphere dominated by carbon dioxide that also contains nitrogen and argon.",
+          "claim": "Mars has a thin atmosphere made up mostly of carbon dioxide, nitrogen, and argon.",
           "evidence_any_of": [
             {
               "path": "crawler/data/planets/mars.md",
@@ -357,12 +357,12 @@
       "answer": "Only some new moons produce a solar eclipse. The Moon’s orbit is tilted by about 5°, so the Moon usually passes above or below the Sun as seen from Earth.",
       "required_facts": [
         {
-          "claim": "The Moon’s orbital tilt is why eclipses do not occur at every new moon. About 5° is the supporting value.",
+          "claim": "The Moon’s orbital tilt prevents a solar eclipse from occurring at every new moon.",
           "evidence_any_of": [
             {
               "path": "crawler/data/moon/eclipses.md",
               "section": "The Moon's Tilted Orbit",
-              "quote": "The Moon’s orbit is tilted about 5 degrees compared to the plane of Earth’s orbit around the Sun.",
+              "quote": "The tilt of the Moon’s orbit prevents us from having monthly solar and lunar eclipses.",
               "source_url": "https://science.nasa.gov/moon/eclipses/"
             }
           ]
@@ -389,82 +389,85 @@
   },
   {
     "inputs": {
-      "question": "When is the next total solar eclipse visible from Sofia, Bulgaria?"
+      "question": "During a solar eclipse, what do observers in the Moon’s umbra and penumbra see?"
     },
     "outputs": {
-      "expected_behavior": "abstain",
-      "answer": "The reference material explains solar eclipses, but it does not give the date of the next total eclipse visible from Sofia.",
-      "required_facts": [],
-      "unsupported_requests": [
-        "A date or local visibility prediction for Sofia."
-      ],
-      "related_context": [
+      "expected_behavior": "answer",
+      "answer": "Observers in the Moon’s umbra see a total solar eclipse. Observers in the penumbra see a partial solar eclipse.",
+      "required_facts": [
         {
-          "path": "crawler/data/moon/eclipses.md",
-          "section": "The Moon and Solar Eclipses",
-          "quote": "People in the umbra will see a total eclipse, while people in the penumbra will see a partial eclipse.",
-          "source_url": "https://science.nasa.gov/moon/eclipses/"
+          "claim": "Observers in the Moon’s umbra see a total solar eclipse, while observers in the penumbra see a partial solar eclipse.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/eclipses.md",
+              "section": "The Moon and Solar Eclipses",
+              "quote": "People in the umbra will see a total eclipse, while people in the penumbra will see a partial eclipse.",
+              "source_url": "https://science.nasa.gov/moon/eclipses/"
+            }
+          ]
         }
       ]
     },
     "metadata": {
-      "case_id": "abstention-01",
-      "category": "abstention",
-      "question_family": "sofia-eclipse-schedule"
+      "case_id": "direct-08",
+      "category": "direct",
+      "question_family": "solar-eclipse-shadow-regions"
     },
     "split": "dev"
   },
   {
     "inputs": {
-      "question": "How many confirmed moons does Jupiter have as of today?"
+      "question": "How many moons orbiting Jupiter did Galileo Galilei discover in 1610?"
     },
     "outputs": {
-      "expected_behavior": "abstain",
-      "answer": "The reference material does not provide an up-to-date count of Jupiter’s confirmed moons.",
-      "required_facts": [],
-      "unsupported_requests": [
-        "A current or guessed total of confirmed moons."
-      ],
-      "related_context": [
+      "expected_behavior": "answer",
+      "answer": "Galileo Galilei discovered four moons orbiting Jupiter in 1610.",
+      "required_facts": [
         {
-          "path": "crawler/data/planets/jupiter.md",
-          "section": "Rings",
-          "quote": "the giant planet's small innermost moons",
-          "source_url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+          "claim": "Galileo Galilei discovered four moons orbiting Jupiter in 1610.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/moon/facts.md",
+              "section": "How the Moon Got Its Name",
+              "quote": "Galileo Galilei discovered four moons orbiting Jupiter in 1610.",
+              "source_url": "https://science.nasa.gov/moon/facts/"
+            }
+          ]
         }
       ]
     },
     "metadata": {
-      "case_id": "abstention-02",
-      "category": "abstention",
-      "question_family": "jupiter-current-moon-count"
+      "case_id": "direct-09",
+      "category": "direct",
+      "question_family": "galileo-jupiter-moons"
     },
     "split": "dev"
   },
   {
     "inputs": {
-      "question": "Which asteroid currently has the highest estimated chance of hitting Earth within the next 100 years, and what is that probability?"
+      "question": "What distinguishes an Earth-crossing asteroid from other near-Earth asteroids?"
     },
     "outputs": {
-      "expected_behavior": "abstain",
-      "answer": "The reference material describes near-Earth asteroids, but it does not contain current impact-risk rankings or probabilities.",
-      "required_facts": [],
-      "unsupported_requests": [
-        "A ranked asteroid identification or a numerical impact probability."
-      ],
-      "related_context": [
+      "expected_behavior": "answer",
+      "answer": "Near-Earth asteroids have orbits that pass close to Earth’s orbit. Earth-crossing asteroids actually cross Earth’s orbital path.",
+      "required_facts": [
         {
-          "path": "crawler/data/small-bodies/asteroids.md",
-          "section": "Asteroid Classifications",
-          "quote": "Near-Earth Asteroids: These objects have orbits that pass close by that of Earth.",
-          "source_url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+          "claim": "Earth-crossing asteroids actually cross Earth’s orbital path.",
+          "evidence_any_of": [
+            {
+              "path": "crawler/data/small-bodies/asteroids.md",
+              "section": "Asteroid Classifications",
+              "quote": "Near-Earth Asteroids: These objects have orbits that pass close by that of Earth. Asteroids that actually cross Earth's orbital path are known as Earth-crossers.",
+              "source_url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+            }
+          ]
         }
       ]
     },
     "metadata": {
-      "case_id": "abstention-03",
-      "category": "abstention",
-      "question_family": "asteroid-current-impact-risk"
+      "case_id": "direct-10",
+      "category": "direct",
+      "question_family": "earth-crossing-asteroids"
     },
     "split": "holdout"
   }

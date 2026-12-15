@@ -6,6 +6,7 @@ from langchain_core.documents import Document
 from langsmith import trace
 
 from answering.service import AnswerRun, run_answer
+from evaluation.evaluate_answer_relevance import evaluate_answer_relevance
 from evaluation.evaluate_correctness import evaluate_correctness
 from evaluation.evaluate_groundedness import evaluate_groundedness
 
@@ -55,7 +56,9 @@ def run_grade_correctness():
     counts: dict[str, Counter[str]] = {
         "Correctness": Counter(),
         "Groundedness": Counter(),
+        "Answer relevance": Counter(),
     }
+
     retrieval_totals: Counter[str] = Counter()
     failed_cases = []
 
@@ -77,31 +80,42 @@ def run_grade_correctness():
                 reference,
             )
             groundedness = evaluate_groundedness(inputs["question"], run)
+            answer_relevance = evaluate_answer_relevance(
+                question=inputs["question"],
+                answer=run.answer,
+                expected_behavior=reference["expected_behavior"],
+            )
 
             correctness_verdict = "PASS" if correctness["correct"] else "FAIL"
             groundedness_verdict = groundedness["verdict"]
+            relevance_verdict = answer_relevance["verdict"]
+
             counts["Correctness"][correctness_verdict] += 1
             counts["Groundedness"][groundedness_verdict] += 1
+            counts["Answer relevance"][relevance_verdict] += 1
 
             retrieval_counts, missing_claims = assess_retrieval(
                 run, reference["required_facts"]
             )
+
             retrieval_totals.update(retrieval_counts)
 
             print(
                 f"{case_id} | Correctness: {correctness_verdict} "
                 f"| Groundedness: {groundedness_verdict} "
+                f"| Answer relevance: {relevance_verdict} "
                 f"| {format_retrieval_scores(retrieval_counts)}"
             )
             for claim in missing_claims:
                 print(f"  Missing labeled evidence: {claim}")
 
-            if correctness_verdict == "FAIL" or groundedness_verdict == "FAIL":
+            if "FAIL" in [correctness_verdict, groundedness_verdict, relevance_verdict]:
                 failed_cases.append(
                     {
                         "case_id": case_id,
                         "correctness": correctness,
                         "groundedness": groundedness,
+                        "answer_relevance": answer_relevance,
                     }
                 )
 
@@ -121,6 +135,9 @@ def run_grade_correctness():
         f"Correctness Passed: {correctness_counts['PASS']}/{correctness_total} "
         f"({correctness_counts['N/A']} N/A)"
     )
+    
+    relevance_counts = counts["Answer relevance"]
+    print(f"Answer relevance passed: {relevance_counts['PASS']}/{len(data)}")
 
     print(f"Totals | {format_retrieval_scores(retrieval_totals)}")
 

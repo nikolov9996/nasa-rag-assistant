@@ -38,6 +38,7 @@ only-include = [
     "evaluation/evaluate_correctness.py",
     "evaluation/evaluate_groundedness.py",
     "evaluation/rag_questions.json",
+    "evaluation/evaluate_answer_relevance.py",
 ]
 
 [tool.fastapi]
