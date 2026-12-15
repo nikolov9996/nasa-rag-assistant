@@ -13,7 +13,8 @@ import settings
 )
 def rerank(question: str, docs: list[tuple[Document, float]]) -> list[Document]:
 
-    fallback = [doc for doc, _ in docs[:3]]
+    top_n = min(3, len(docs))
+    fallback = [doc for doc, _ in docs[:top_n]]
 
     if len(docs) <= 2:
         return fallback
@@ -35,7 +36,7 @@ def rerank(question: str, docs: list[tuple[Document, float]]) -> list[Document]:
                 "model": settings.RERANKING_MODEL,
                 "query": question,
                 "documents": docs_for_reranking,
-                "top_n": min(3, len(docs)),
+                "top_n": top_n,
                 "temperature": 0,
             },
         )
@@ -51,11 +52,22 @@ def rerank(question: str, docs: list[tuple[Document, float]]) -> list[Document]:
         print("Reranking request failed")
         return fallback
 
-    indices = [item["index"] for item in data["results"]]
+    results = data.get("results")
 
-    if len(indices) != 2:
+    if not isinstance(results, list) or not 2 <= len(results) <= top_n:
         return fallback
 
-    reranked_docs: list[Document] = [docs[index][0] for index in indices]
+    indices = []
 
-    return reranked_docs
+    for item in results:
+        index = item.get("index") if isinstance(item, dict) else None
+
+        if type(index) is not int:
+            return fallback
+
+        if not 0 <= index < len(docs) or index in indices:
+            return fallback
+
+        indices.append(index)
+
+    return [docs[index][0] for index in indices]
