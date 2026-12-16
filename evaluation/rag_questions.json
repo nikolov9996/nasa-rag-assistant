@@ -470,5 +470,142 @@
       "question_family": "earth-crossing-asteroids"
     },
     "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "When is the next total solar eclipse visible from Sofia, Bulgaria?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material does not give the date of the next total solar eclipse visible from Sofia.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A date or local visibility prediction for the next total solar eclipse visible from Sofia."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/moon/eclipses.md",
+          "section": "The Moon and Solar Eclipses",
+          "quote": "People in the umbra will see a total eclipse, while people in the penumbra will see a partial eclipse.",
+          "source_url": "https://science.nasa.gov/moon/eclipses/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-01",
+      "category": "abstention",
+      "question_family": "solar-eclipse-shadow-regions"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "How many confirmed moons does Jupiter have as of today?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material does not provide an up-to-date count of Jupiter’s confirmed moons.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "Any exact or approximate present-day total for Jupiter’s confirmed moons."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/moon/facts.md",
+          "section": "How the Moon Got Its Name",
+          "quote": "Galileo Galilei discovered four moons orbiting Jupiter in 1610.",
+          "source_url": "https://science.nasa.gov/moon/facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-02",
+      "category": "abstention",
+      "question_family": "galileo-jupiter-moons"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "Which asteroid currently has the highest estimated chance of hitting Earth within the next 100 years, and what is that probability?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material does not contain current asteroid impact-risk rankings or probabilities.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "The name of an asteroid identified as the current highest impact risk over the next 100 years.",
+        "A numerical impact probability for the asteroid over that time period."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/small-bodies/asteroids.md",
+          "section": "Asteroid Classifications",
+          "quote": "Near-Earth Asteroids: These objects have orbits that pass close by that of Earth.",
+          "source_url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-03",
+      "category": "abstention",
+      "question_family": "earth-crossing-asteroids"
+    },
+    "split": "holdout"
+  },
+  {
+    "inputs": {
+      "question": "How long does Europa take to orbit Jupiter, in Earth days?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material does not state Europa’s orbital period around Jupiter.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A numerical duration for Europa’s orbit around Jupiter, in Earth days or any equivalent unit."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/planets/jupiter.md",
+          "section": "Orbit and Rotation",
+          "quote": "Jupiter makes a complete orbit around the Sun (a year in Jovian time) in about 12 Earth years (4,333 Earth days).",
+          "source_url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-04",
+      "category": "abstention",
+      "question_family": "galileo-jupiter-moons"
+    },
+    "split": "dev"
+  },
+  {
+    "inputs": {
+      "question": "What percentages of Mars’s atmosphere by volume are nitrogen and argon?"
+    },
+    "outputs": {
+      "expected_behavior": "abstain",
+      "answer": "The reference material identifies nitrogen and argon in Mars’s atmosphere without giving their percentages by volume.",
+      "required_facts": [],
+      "unsupported_requests": [
+        "A numerical amount or percentage by volume for nitrogen in Mars’s atmosphere.",
+        "A numerical amount or percentage by volume for argon in Mars’s atmosphere."
+      ],
+      "related_context": [
+        {
+          "path": "crawler/data/planets/mars.md",
+          "section": "Atmosphere",
+          "quote": "a thin atmosphere made up mostly of carbon dioxide, nitrogen, and argon gases",
+          "source_url": "https://science.nasa.gov/mars/facts/"
+        }
+      ]
+    },
+    "metadata": {
+      "case_id": "abstention-05",
+      "category": "abstention",
+      "question_family": "earth-mars-atmospheres"
+    },
+    "split": "holdout"
   }
 ]

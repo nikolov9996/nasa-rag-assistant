@@ -1,6 +1,8 @@
 import json
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
 
 from langchain_core.documents import Document
 from langsmith import trace
@@ -53,6 +55,10 @@ def run_grade_correctness():
     with open(DATASET_PATH, "r") as file:
         data = json.load(file)
 
+    output_dir = Path(__file__).resolve().parent / "eval-runs"
+    output_dir.mkdir(exist_ok=True)
+    run_id = uuid5(NAMESPACE_URL, datetime.now(UTC).isoformat()).hex
+
     counts: dict[str, Counter[str]] = {
         "Correctness": Counter(),
         "Groundedness": Counter(),
@@ -62,65 +68,88 @@ def run_grade_correctness():
     retrieval_totals: Counter[str] = Counter()
     failed_cases = []
 
-    for eval_q in data:
-        case_id = eval_q["metadata"]["case_id"]
-        inputs = eval_q["inputs"]
-        reference = eval_q["outputs"]
+    with (output_dir / f"{run_id}.jsonl").open("x", encoding="utf-8") as replay_file:
+        for eval_q in data:
+            case_id = eval_q["metadata"]["case_id"]
+            inputs = eval_q["inputs"]
+            reference = eval_q["outputs"]
 
-        with trace(
-            f"RAG Correctness Evaluation - {case_id}",
-            inputs={"question": inputs["question"]},
-            metadata={"case_id": case_id},
-        ):
-            run = run_answer(question=inputs["question"])
+            with trace(
+                f"RAG Correctness Evaluation - {case_id}",
+                inputs={"question": inputs["question"]},
+                metadata={"case_id": case_id},
+            ):
+                run = run_answer(question=inputs["question"])
 
-            correctness = evaluate_correctness(
-                inputs,
-                {"answer": run.answer, "abstained": run.abstained},
-                reference,
-            )
-            groundedness = evaluate_groundedness(inputs["question"], run)
-            answer_relevance = evaluate_answer_relevance(
-                question=inputs["question"],
-                answer=run.answer,
-                expected_behavior=reference["expected_behavior"],
-            )
+                row = {  # row for replay file
+                    "case_id": case_id,
+                    "split": eval_q["split"],
+                    "question": inputs["question"],
+                    "expected_behavior": reference["expected_behavior"],
+                    "reference": reference["answer"],
+                    "response": run.answer,
+                    "ranked_contexts": [
+                        doc.page_content for doc in run.reranked_documents
+                    ],
+                    "generation_contexts": [
+                        doc.page_content for doc in run.generation_documents
+                    ],
+                }
 
-            correctness_verdict = "PASS" if correctness["correct"] else "FAIL"
-            groundedness_verdict = groundedness["verdict"]
-            relevance_verdict = answer_relevance["verdict"]
+                replay_file.write(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+                replay_file.flush()
 
-            counts["Correctness"][correctness_verdict] += 1
-            counts["Groundedness"][groundedness_verdict] += 1
-            counts["Answer relevance"][relevance_verdict] += 1
-
-            retrieval_counts, missing_claims = assess_retrieval(
-                run, reference["required_facts"]
-            )
-
-            retrieval_totals.update(retrieval_counts)
-
-            print(
-                f"{case_id} | Correctness: {correctness_verdict} "
-                f"| Groundedness: {groundedness_verdict} "
-                f"| Answer relevance: {relevance_verdict} "
-                f"| {format_retrieval_scores(retrieval_counts)}"
-            )
-            for claim in missing_claims:
-                print(f"  Missing labeled evidence: {claim}")
-
-            if "FAIL" in [correctness_verdict, groundedness_verdict, relevance_verdict]:
-                failed_cases.append(
-                    {
-                        "case_id": case_id,
-                        "correctness": correctness,
-                        "groundedness": groundedness,
-                        "answer_relevance": answer_relevance,
-                    }
+                correctness = evaluate_correctness(
+                    inputs,
+                    {"answer": run.answer, "abstained": run.abstained},
+                    reference,
+                )
+                groundedness = evaluate_groundedness(inputs["question"], run)
+                answer_relevance = evaluate_answer_relevance(
+                    question=inputs["question"],
+                    answer=run.answer,
+                    expected_behavior=reference["expected_behavior"],
                 )
 
-    with open(FAILED_CASES_PATH, "w") as file:
-        json.dump(failed_cases, file, indent=2)
+                correctness_verdict = "PASS" if correctness["correct"] else "FAIL"
+                groundedness_verdict = groundedness["verdict"]
+                relevance_verdict = answer_relevance["verdict"]
+
+                counts["Correctness"][correctness_verdict] += 1
+                counts["Groundedness"][groundedness_verdict] += 1
+                counts["Answer relevance"][relevance_verdict] += 1
+
+                retrieval_counts, missing_claims = assess_retrieval(
+                    run, reference["required_facts"]
+                )
+
+                retrieval_totals.update(retrieval_counts)
+
+                print(
+                    f"{case_id} | Correctness: {correctness_verdict} "
+                    f"| Groundedness: {groundedness_verdict} "
+                    f"| Answer relevance: {relevance_verdict} "
+                    f"| {format_retrieval_scores(retrieval_counts)}"
+                )
+                for claim in missing_claims:
+                    print(f"  Missing labeled evidence: {claim}")
+
+                if "FAIL" in [
+                    correctness_verdict,
+                    groundedness_verdict,
+                    relevance_verdict,
+                ]:
+                    failed_cases.append(
+                        {
+                            "case_id": case_id,
+                            "correctness": correctness,
+                            "groundedness": groundedness,
+                            "answer_relevance": answer_relevance,
+                        }
+                    )
+
+        with open(FAILED_CASES_PATH, "w") as file:
+            json.dump(failed_cases, file, indent=2)
 
     groundedness_counts = counts["Groundedness"]
     groundedness_total = groundedness_counts["PASS"] + groundedness_counts["FAIL"]
@@ -135,7 +164,7 @@ def run_grade_correctness():
         f"Correctness Passed: {correctness_counts['PASS']}/{correctness_total} "
         f"({correctness_counts['N/A']} N/A)"
     )
-    
+
     relevance_counts = counts["Answer relevance"]
     print(f"Answer relevance passed: {relevance_counts['PASS']}/{len(data)}")
 
