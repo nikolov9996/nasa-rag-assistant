@@ -8,11 +8,11 @@ from langchain_core.documents import Document
 from langsmith import trace
 
 from answering.service import AnswerRun, run_answer
-from evaluation.evaluate_answer_relevance import evaluate_answer_relevance
-from evaluation.evaluate_correctness import evaluate_correctness
-from evaluation.evaluate_groundedness import evaluate_groundedness
+from evaluation.custom.answer_relevance import evaluate_answer_relevance
+from evaluation.custom.correctness import evaluate_correctness
+from evaluation.custom.groundedness import evaluate_groundedness
 
-DATASET_PATH = Path(__file__).resolve().parent / "rag_questions.json"
+DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "rag_questions.json"
 FAILED_CASES_PATH = Path(__file__).resolve().parent / "failed_cases.json"
 
 
