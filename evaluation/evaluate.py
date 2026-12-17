@@ -66,7 +66,6 @@ def run_grade_correctness():
     }
 
     retrieval_totals: Counter[str] = Counter()
-    failed_cases = []
 
     with (output_dir / f"{run_id}.jsonl").open("x", encoding="utf-8") as replay_file:
         for eval_q in data:
@@ -96,7 +95,7 @@ def run_grade_correctness():
                     ],
                 }
 
-                replay_file.write(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+                replay_file.write(json.dumps(row, ensure_ascii=False) + "\n")
                 replay_file.flush()
 
                 correctness = evaluate_correctness(
@@ -139,17 +138,7 @@ def run_grade_correctness():
                     groundedness_verdict,
                     relevance_verdict,
                 ]:
-                    failed_cases.append(
-                        {
-                            "case_id": case_id,
-                            "correctness": correctness,
-                            "groundedness": groundedness,
-                            "answer_relevance": answer_relevance,
-                        }
-                    )
-
-        with open(FAILED_CASES_PATH, "w") as file:
-            json.dump(failed_cases, file, indent=2)
+                    print(f"FAIL --- Response: {run.answer}")
 
     groundedness_counts = counts["Groundedness"]
     groundedness_total = groundedness_counts["PASS"] + groundedness_counts["FAIL"]
