@@ -21,6 +21,7 @@ dependencies = [
 crawl = "crawler.static_facts:main"
 ingest = "ingestion.ingest:ingest"
 evaluate = "evaluation.evaluate:run_grade_correctness"
+evaluate-ragas = "evaluation.evaluate_ragas:main"
 draw-retrieval-graph = "answering.retrieve_context:draw_retrieval_graph"
 
 [build-system]
