@@ -11,6 +11,7 @@ from answering.service import AnswerRun, run_answer
 from evaluation.custom.answer_relevance import evaluate_answer_relevance
 from evaluation.custom.correctness import evaluate_correctness
 from evaluation.custom.groundedness import evaluate_groundedness
+from settings import base_model
 
 DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "rag_questions.json"
 FAILED_CASES_PATH = Path(__file__).resolve().parent / "failed_cases.json"
@@ -80,13 +81,14 @@ def run_grade_correctness():
             ):
                 run = run_answer(question=inputs["question"])
 
-                row = {  # row for replay file
+                row = {
                     "case_id": case_id,
                     "split": eval_q["split"],
                     "question": inputs["question"],
                     "expected_behavior": reference["expected_behavior"],
                     "reference": reference["answer"],
                     "response": run.answer,
+                    "generation_model": base_model(),
                     "ranked_contexts": [
                         doc.page_content for doc in run.reranked_documents
                     ],
