@@ -1,4 +1,3 @@
-import asyncio
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -9,7 +8,7 @@ from openai import AsyncOpenAI
 from ragas.llms import llm_factory
 from ragas.metrics.collections import ContextPrecision
 
-from settings import OPENROUTER_API_KEY_STR, OPENROUTER_BASE_URL, base_model
+from settings import JUDGE_MODEL, OPENROUTER_API_KEY_STR, OPENROUTER_BASE_URL
 
 
 @traceable(name="Ragas Precision", process_inputs=lambda inputs: inputs["row"])
@@ -62,7 +61,7 @@ async def evaluation_loop(path: Path):
     scores = []
     skipped_cases = 0
     generation_model = None
-    judge_model = base_model()
+    judge_model = JUDGE_MODEL
 
     async with AsyncOpenAI(
         api_key=OPENROUTER_API_KEY_STR,
@@ -104,13 +103,3 @@ async def evaluation_loop(path: Path):
         )
     else:
         print("No eligible cases found.")
-
-
-if __name__ == "__main__":
-    path = (
-        Path(__file__).resolve().parents[1]
-        / "eval-runs"
-        / "fd599d55ce3757499eeacf6eec66fc2e.jsonl"
-    )
-
-    asyncio.run(evaluation_loop(path))

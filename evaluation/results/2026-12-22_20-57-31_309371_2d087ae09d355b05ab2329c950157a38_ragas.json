@@ -1,0 +1,12 @@
+{
+    "run_id": "2d087ae09d355b05ab2329c950157a38",
+    "evaluated_at": "2026-12-22T20:57:31.309371+00:00",
+    "generation_model": "openai/gpt-6-luna",
+    "judge_model": "openai/gpt-5.6-terra",
+    "metric": "context_precision",
+    "top_k": 3,
+    "total_cases": 20,
+    "scored_cases": 15,
+    "skipped_cases": 5,
+    "mean_score": 0.9611111110397222
+}
