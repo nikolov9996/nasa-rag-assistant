@@ -8,7 +8,24 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
     environment:
-      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?API key required}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Set QDRANT_API_KEY in .env}
+
+  postgres:
+    container_name: chat_history
+    image: postgres:18
+    environment:
+      POSTGRES_DB: nasa_chat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "nasa_chat"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
 
 volumes:
   qdrant_data:
+  postgres_data:

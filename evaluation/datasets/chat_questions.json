@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "memory-01",
+    "category": "follow_up",
+    "turns": [
+      {
+        "question": "How many moons of Jupiter did Galileo discover in 1610?",
+        "expected_behavior": "answer",
+        "expected_answer": "Galileo discovered four moons."
+      },
+      {
+        "question": "How many confirmed moons does it have today?",
+        "expected_behavior": "abstain",
+        "expected_entity": "Jupiter"
+      }
+    ]
+  },
+  {
+    "case_id": "memory-02",
+    "category": "clarification",
+    "turns": [
+      {
+        "question": "How many confirmed moons does it have today?",
+        "expected_behavior": "clarify",
+        "expected_answer": "Which planet are you referring to?"
+      }
+    ]
+  }
+]
