@@ -86,10 +86,10 @@ inactivity timeout. NASA's robots rules are checked before collection. HTTP,
 extraction, or output errors produce a nonzero exit status. Successful files are
 replaced atomically; rerunning does not create duplicate documents.
 
-Run the offline regression checks:
+Run the crawler regression tests from the project root.
 
 ```sh
-uv run python -m unittest discover -s crawler -p 'test_*.py' -v
+uv run pytest crawler
 ```
 
 ## Source and reuse

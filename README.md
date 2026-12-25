@@ -32,6 +32,17 @@ For a server without development auto-reload:
 uv run fastapi run
 ```
 
+## Unit tests
+
+Run the full unit test suite from the project root.
+
+```sh
+uv run pytest
+```
+
+The crawler and ingestion tests use local fixtures and mocked HTTP requests.
+Run RAG evaluations separately with `uv run evaluate`.
+
 ## LangSmith tracing
 
 Create a local `.env` from `.env.example` if you do not already have one, and set
