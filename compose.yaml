@@ -1,6 +1,6 @@
 services:
   qdrant:
-    container_name: nasa-assistant
+    container_name: nasa-assistant_vector-store
     image: qdrant/qdrant:v1.21.0
     ports:
       - "127.0.0.1:6333:6333"
@@ -11,7 +11,7 @@ services:
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Set QDRANT_API_KEY in .env}
 
   postgres:
-    container_name: chat_history
+    container_name: nasa-assistant_chat-history
     image: postgres:18
     environment:
       POSTGRES_DB: nasa_chat
