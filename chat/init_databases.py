@@ -3,9 +3,12 @@ import time
 
 import httpx
 import psycopg
+from langchain_postgres import PostgresChatMessageHistory
 
 import settings
 from chat.database import get_connection
+
+CHAT_HISTORY_TABLE = "chat_history"
 
 
 def start_databases() -> None:
@@ -28,7 +31,7 @@ def start_databases() -> None:
 def wait_for_databases() -> None:
     max_attempts = 5
 
-    for attempth in range(1, max_attempts + 1):
+    for attempt in range(1, max_attempts + 1):
         try:
             # POSTGRES
             with get_connection() as conn:
@@ -55,13 +58,21 @@ def wait_for_databases() -> None:
             ):
                 raise
 
-            if attempth == max_attempts:
+            if attempt == max_attempts:
                 raise
 
             time.sleep(1)
 
 
+def initialize_postgres() -> None:
+    with get_connection() as conn:
+        PostgresChatMessageHistory.create_tables(conn, CHAT_HISTORY_TABLE)
+
+    print(f"PostgreSQL table '{CHAT_HISTORY_TABLE}' is ready.")
+
+
 def main() -> None:
     start_databases()
     wait_for_databases()
-    print("PostgreSQL and Qdrant are ready.")
+
+    initialize_postgres()
