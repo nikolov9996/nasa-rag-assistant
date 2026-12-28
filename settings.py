@@ -13,6 +13,7 @@ POSTGRES_DB = os.getenv("POSTGRES_DB")
 POSTGRES_USER = os.getenv("POSTGRES_USER")
 POSTGRES_HOST = os.getenv("POSTGRES_HOST")
 POSTGRES_PORT = int(os.getenv("POSTGRES_PORT") or "5432")
+POSTGRES_APP_USER = os.getenv("POSTGRES_APP_USER")
 
 
 EMBEDDING_BASE_URL = os.getenv("OPENROUTER_BASE_URL")
@@ -29,6 +30,10 @@ def openrouter_api_key() -> SecretStr:
 
 def postgres_password() -> SecretStr:
     return SecretStr(os.environ["POSTGRES_PASSWORD"])
+
+
+def postgres_app_password() -> SecretStr:
+    return SecretStr(os.environ["POSTGRES_APP_PASSWORD"])
 
 
 def embedding_model() -> str:
