@@ -7,9 +7,7 @@ from langchain_postgres import PostgresChatMessageHistory
 from psycopg import sql
 
 import settings
-from chat.database import get_connection
-
-CHAT_HISTORY_TABLE = "chat_history"
+from chat.database import CHAT_HISTORY_TABLE, get_admin_connection
 
 
 def start_databases() -> None:
@@ -35,7 +33,7 @@ def wait_for_databases() -> None:
     for attempt in range(1, max_attempts + 1):
         try:
             # POSTGRES
-            with get_connection() as conn:
+            with get_admin_connection() as conn:
                 conn.execute("SELECT 1").fetchone()
 
             # QDRANT
@@ -68,7 +66,7 @@ def wait_for_databases() -> None:
 def ensure_app_role(conn: psycopg.Connection) -> None:
     role = settings.POSTGRES_APP_USER
 
-    if not role or role == settings.POSTGRES_USER:
+    if not role or not role.strip() or role == settings.POSTGRES_USER:
         raise ValueError("Invalid PostgreSQL application role")
 
     existing_role = conn.execute(
@@ -91,7 +89,7 @@ def ensure_app_role(conn: psycopg.Connection) -> None:
 
     password = settings.postgres_app_password().get_secret_value()
 
-    if not password:
+    if not password or not password.strip():
         raise ValueError("Application password is required")
 
     conn.pgconn.change_password(
@@ -101,7 +99,7 @@ def ensure_app_role(conn: psycopg.Connection) -> None:
 
 
 def initialize_postgres() -> None:
-    with get_connection() as admin_conn:
+    with get_admin_connection() as admin_conn:
         PostgresChatMessageHistory.create_tables(admin_conn, CHAT_HISTORY_TABLE)
 
         ensure_app_role(admin_conn)
