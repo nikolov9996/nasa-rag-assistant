@@ -1,31 +1,49 @@
 from uuid import UUID, uuid4
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from langchain_postgres.chat_message_histories import PostgresChatMessageHistory
+from pydantic import BaseModel
 
 from chat.database import CHAT_HISTORY_TABLE, get_app_connection
 
 AGENT_NAME_ASSISTANT = "nasa_assistant"
 
 
-def load_messages(conversation_id: UUID) -> list[BaseMessage]:
+class ChatMessageResponse(BaseModel):
+    id: UUID
+    content: str
+    type: str
+    name: str
+
+
+def load_messages(chat_id: UUID) -> list[ChatMessageResponse]:
     with get_app_connection() as app_connection:
         history = PostgresChatMessageHistory(
-            CHAT_HISTORY_TABLE, str(conversation_id), sync_connection=app_connection
+            CHAT_HISTORY_TABLE, str(chat_id), sync_connection=app_connection
         )
 
-        return history.get_messages()
+        messages = history.get_messages()
+
+        return [
+            ChatMessageResponse(
+                id=UUID(message.id),
+                content=str(message.content),
+                type=message.type,
+                name=str(message.name),
+            )
+            for message in messages
+        ]
 
 
 def append_turn(
-    conversation_id: UUID,
+    chat_id: UUID,
     user_message: str,
     assistant_message: str,
     idempotency_key: UUID,
 ):
     with get_app_connection() as app_connection:
         history = PostgresChatMessageHistory(
-            CHAT_HISTORY_TABLE, str(conversation_id), sync_connection=app_connection
+            CHAT_HISTORY_TABLE, str(chat_id), sync_connection=app_connection
         )
         message_id_human = uuid4()
         message_id_assistant = uuid4()
